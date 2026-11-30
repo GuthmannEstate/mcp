@@ -1,53 +1,47 @@
-<p align="center">
-  <img src="https://cdn.guthmann.estate/branding/logo/png/circle/standard.png" width="88" alt="GUTHMANN® logo" />
+<img src="assets/readme-banner.png" width="800" alt="GUTHMANN®, server address mcp.guthmann.estate/mcp. Berlin real estate data in your AI assistant. Ask Claude or ChatGPT about the Berlin housing market, for all 12 boroughs, 97 districts and 542 neighborhoods. Free, no account, no API key. Property listings, prices and transactions, demographics and census, interest rates and economy." />
+
+<p>
+  <a href="#claude"><img src="assets/connect-claude.png" height="48" alt="Connect to Claude" /></a>
+  &nbsp;
+  <a href="#chatgpt"><img src="assets/connect-chatgpt.png" height="48" alt="Connect to ChatGPT" /></a>
 </p>
 
-<h1 align="center">GUTHMANN® Berlin Real Estate MCP Server</h1>
+# GUTHMANN® Berlin Real Estate MCP Server
 
-<p align="center">Berlin real estate for AI agents: granular market data and property search.<br />Free, no API key, no registration — connect and query.</p>
 
-<p align="center">
-  <a href="https://guthmann.estate/en/market-intelligence/"><img src="https://img.shields.io/badge/Website-guthmann.estate-00806C" alt="Website" /></a>
-  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=guthmann"><img src="https://img.shields.io/badge/MCP_Registry-estate.guthmann%2Fmcp-blue" alt="MCP Registry" /></a>
-  <img src="https://img.shields.io/badge/Auth-none-brightgreen" alt="No auth required" />
-</p>
+Ask your AI assistant about Berlin real estate and get answers from current data rather than from what the model happens to remember: purchase prices and asking rents for all 12 boroughs, 97 districts and 542 neighborhoods, how they have changed, who lives where, what is for sale right now, and what interest rates are doing. The data comes from [GUTHMANN®](https://guthmann.estate/en/), a Berlin real estate broker, and is the same as on our [Market Intelligence](https://guthmann.estate/en/market-intelligence/) pages.
 
-<p align="center">
-  <a href="https://cursor.com/en/install-mcp?name=guthmann&config=eyJ1cmwiOiJodHRwczovL21jcC5ndXRobWFubi5lc3RhdGUvbWNwIn0="><img src="https://cursor.com/deeplink/mcp-install-dark.svg" alt="Install in Cursor" height="28" /></a>
-  <a href="https://insiders.vscode.dev/redirect/mcp/install?name=guthmann&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//mcp.guthmann.estate/mcp%22%7D"><img src="https://img.shields.io/badge/VS_Code-Install_Server-0098FF?style=flat-square&logo=visualstudiocode&logoColor=white" alt="Install in VS Code" height="28" /></a>
-</p>
+## What you can ask
 
----
+- How have apartment purchase prices in Berlin's boroughs developed over the last three years?
+- Which districts make up the Berlin borough of Pankow?
+- Show me apartments for sale in Prenzlauer Berg under 500k EUR.
+- What does GUTHMANN say about Milieuschutz and what it means for buyers?
+- Find the neighborhood around Kollwitzplatz and show its population trend.
+- How have mortgage rates moved since the ECB started cutting?
+
+## Connect
+
+The address is the same everywhere:
 
 ```
 https://mcp.guthmann.estate/mcp
 ```
 
-Streamable HTTP, stateless, rate-limited at 60 requests per minute per IP. Listed in the official [MCP Registry](https://registry.modelcontextprotocol.io) as `estate.guthmann/mcp`.
+No account, no API key, no sign-in.
 
-## What you can ask
+### Claude
 
-```txt
-Which neighbourhoods make up the Berlin district of Pankow?
-```
+In [claude.ai](https://claude.ai) or the Claude desktop app: **Settings → Connectors → Add custom connector**, enter a name such as `GUTHMANN` and paste the address above. Then turn the connector on in a chat via the tools menu.
 
-```txt
-Find the LOR planning area for Kollwitzkiez and show its details.
-```
+### ChatGPT
 
-```txt
-Show me apartments for sale in Prenzlauer Berg under 500k EUR.
-```
+In ChatGPT, custom connectors are added in **Settings → Apps**. Create a new app with the address above and choose no authentication. Depending on your plan, this needs developer mode under **Settings → Apps → Advanced settings**.
 
-```txt
-What does GUTHMANN say about Milieuschutz and what it means for buyers?
-```
+<details>
+<summary><strong>Claude Code, Cursor, VS Code and other clients</strong></summary>
 
-```txt
-List all 12 Berlin boroughs with their key facts.
-```
-
-## Connect
+Any MCP client with Streamable HTTP support works: point it at the address, no credentials needed.
 
 **Claude Code**
 
@@ -55,80 +49,76 @@ List all 12 Berlin boroughs with their key facts.
 claude mcp add --transport http guthmann https://mcp.guthmann.estate/mcp
 ```
 
-**Claude.ai / Claude Desktop** — Settings → Connectors → *Add custom connector*, then paste the server URL above.
-
-**Cursor** — use the install button above, or add manually:
+**Cursor** (`~/.cursor/mcp.json`)
 
 ```json
 {
   "mcpServers": {
-    "guthmann": {
-      "url": "https://mcp.guthmann.estate/mcp"
-    }
+    "guthmann": { "url": "https://mcp.guthmann.estate/mcp" }
   }
 }
 ```
 
-**VS Code** — use the install button above, or add to your MCP configuration:
+**VS Code** (`.vscode/mcp.json`)
 
 ```json
 {
   "servers": {
-    "guthmann": {
-      "type": "http",
-      "url": "https://mcp.guthmann.estate/mcp"
-    }
+    "guthmann": { "type": "http", "url": "https://mcp.guthmann.estate/mcp" }
   }
 }
 ```
 
-Any other MCP client with Streamable HTTP support works the same way — point it at the server URL, no credentials needed.
+</details>
 
-## Tools
+Also listed in the official [MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=guthmann) (`estate.guthmann/mcp`) and on [Glama](https://glama.ai/mcp/connectors/estate.guthmann/mcp).
 
-The full public Market Intelligence scope of [guthmann.estate](https://guthmann.estate/en/market-intelligence/) plus the GUTHMANN listings — 37 tools across seven groups, at the same granularity as the website. Berlin's spatial hierarchy: 12 boroughs (Bezirke), 96 districts (Ortsteile), 542 neighborhoods (LOR Planungsräume).
+## What's inside
 
-**Site search** — semantic search over the whole website (insights, market reports, neighborhood portraits, exposés, company pages), one result per page with title, snippet and URL:
-
-| Tool | What it returns |
+| | |
 |---|---|
-| `search` | Hybrid semantic search, filterable by `locale` and `section` (`listings`, `projects`, `market-intelligence`, `pages`) |
+| **Property listings** | GUTHMANN's current properties for sale: flats, apartment buildings and commercial property, each with a link to its exposé. |
+| **Prices & transactions** | Transaction prices, asking prices and asking rents for flats; prices, multipliers and transaction volumes for apartment buildings. For Berlin by borough, district and neighborhood, plus Germany-wide price indices. |
+| **Demographics & census** | Population, age, origin and migration, and the 2022 census on buildings, households, dwellings, vacancy and rents. |
+| **Interest rates & economy** | ECB policy rates, Bund yields, mortgage lending, inflation, construction prices, GDP and the labour market. |
+| **Areas** | Berlin's 12 boroughs, 97 districts and 542 neighborhoods, and its social conservation areas (Milieuschutz). |
+| **Articles** | A search across guthmann.estate: market reports, neighborhood portraits and guides. |
 
-**Property search** — the broker's active inventory, every result with its exposé URL:
+Data is refreshed nightly, and every answer names its data date. Sources include the Berlin committee of valuation experts (Gutachterausschuss), the statistical office Amt für Statistik Berlin-Brandenburg, the 2022 census and the ECB; the tool `field_metadata` names the source of every figure.
 
-| Tool | What it returns |
+<details>
+<summary><strong>All 37 tools</strong></summary>
+
+All tools are read-only. Responses are JSON with German field names that mirror the underlying data; `field_metadata` explains each field with label, unit and source in German and English.
+
+| Group | Tools |
 |---|---|
-| `listings` | Active listings, filterable by segment, borough/district, price, rooms, area |
-| `listing_details` | One listing in detail: prices, costs, energy certificate, texts, images, contact |
+| Search | `search` |
+| Listings | `listings`, `listing_details` |
+| Berlin market | `market_berlin_apartments`, `market_berlin_apartment_buildings` |
+| Germany market | `market_germany_residential`, `market_germany_apartment_buildings` |
+| Areas | `berlin_boroughs`, `berlin_borough_details`, `berlin_districts`, `berlin_district_details`, `berlin_neighborhoods`, `berlin_neighborhood_search`, `berlin_neighborhood_details`, `berlin_conservation_areas`, `berlin_conservation_area_details` |
+| Demographics | `socio_berlin_population`, `socio_berlin_age_groups`, `socio_berlin_origin`, `socio_berlin_migration_external`, `socio_berlin_migration_matrix`, `socio_berlin_construction_activity` |
+| Census 2022 | `socio_berlin_census_buildings`, `socio_berlin_census_households`, `socio_berlin_census_dwellings`, `socio_berlin_census_vacancy`, `socio_berlin_census_rents` |
+| Economy | `macro_ecb_policy_rates`, `macro_bund_yields`, `macro_mortgage_lending`, `macro_inflation_hicp`, `macro_construction_prices`, `macro_gdp`, `macro_labor_unemployment`, `macro_labor_employment`, `macro_labor_short_time_work` |
+| Fields | `field_metadata` |
 
-**Berlin market data** — granular transaction and offer aggregates:
+</details>
 
-| Tool | What it returns |
-|---|---|
-| `market_berlin_apartments` | Flats: transaction prices, offer prices, offer rents, counts, deltas — down to neighborhood level |
-| `market_berlin_apartment_buildings` | Apartment buildings: prices, multiples, transaction volumes |
-| `market_germany_residential` | Germany-wide residential price and transaction indices |
-| `market_germany_apartment_buildings` | Germany-wide apartment-building price index |
+## Using the data
 
-**Areas and zoning:**
+You may use the figures for your own purposes and quote them in answers, analyses and texts, as long as you name **GUTHMANN®** as the source. Exposés, property photos and floor plans are not covered. Data from third parties, such as official statistics, is also subject to their own terms. Details: [Terms of use](https://guthmann.estate/en/terms/).
 
-| Tool | What it returns |
-|---|---|
-| `berlin_boroughs` / `berlin_borough_details` | The 12 boroughs (Bezirke) |
-| `berlin_districts` / `berlin_district_details` | The 96 districts (Ortsteile) |
-| `berlin_neighborhoods` / `berlin_neighborhood_search` / `berlin_neighborhood_details` | LOR neighborhoods (Planungsräume) |
-| `berlin_conservation_areas` / `berlin_conservation_area_details` | Social conservation areas (Milieuschutz) |
+Limits: 60 requests per minute per IP address; above that the server answers with HTTP 429. Please don't work around it.
 
-**Socio-demographics** (11 tools, `socio_berlin_*`) — population, age groups, origin, migration, census data on buildings, households, dwellings and rents, construction activity.
+Privacy: we receive the parameters your assistant passes to the server, not your conversation. What we log and for how long: [Privacy policy](https://guthmann.estate/en/privacy/), section on the public MCP server.
 
-**Macro indicators** (9 tools, `macro_*`) — ECB policy rates, Bund yields, mortgage lending, construction prices, inflation (HICP), GDP, labor market.
+## Questions and feedback
 
-**Metadata** — `field_metadata` explains every response field: labels, units, descriptions and data sources, in German and English.
+Open an [issue](https://github.com/GuthmannEstate/mcp/issues) or write to [info@guthmann.estate](mailto:info@guthmann.estate).
 
-Responses are JSON with German field names (mirroring the underlying data); `field_metadata` translates them. Prose fields (listing texts, exposé URLs) follow the `locale` parameter — default `en`.
+The server runs in GUTHMANN's private repository; this repository is its public home with documentation, issue tracker and the [ChatGPT plugin package](openai-plugin/).
 
-## About
+---
 
-[GUTHMANN®](https://guthmann.estate) is a Berlin real estate broker. Market Intelligence is our public research area — this server is its machine-readable counterpart.
-
-The server implementation lives in a private monorepo; this repository is the public home of the service: documentation, endpoint and issue tracker.
+**Auf Deutsch:** Fragen Sie Claude oder ChatGPT nach dem Berliner Immobilienmarkt, in allen 12 Bezirken, 97 Ortsteilen und 542 Nachbarschaften: Kaufpreise und Angebotsmieten, Bevölkerung, aktuelle Angebote von GUTHMANN®, Zinsen und Konjunktur. Kostenlos, ohne Konto und ohne API-Schlüssel. Verbinden wie oben beschrieben mit der Adresse `https://mcp.guthmann.estate/mcp`. Es gelten die [Nutzungsbedingungen](https://guthmann.estate/de/nutzungsbedingungen/) und die [Datenschutzerklärung](https://guthmann.estate/de/datenschutz/).
