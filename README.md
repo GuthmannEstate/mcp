@@ -1,7 +1,7 @@
 <img src="assets/readme-banner.png" width="800" alt="GUTHMANN®, server address mcp.guthmann.estate/mcp. Berlin real estate data in your AI assistant. Ask Claude or ChatGPT about the Berlin housing market, for all 12 boroughs, 97 districts and 542 neighborhoods. Free, no account, no API key. Property listings, prices and transactions, demographics and census, interest rates and economy." />
 
 <p>
-  <a href="#claude"><img src="assets/connect-claude.png" height="48" alt="Connect to Claude" /></a>
+  <a href="https://claude.ai/directory/guthmann-berlin-real-estate"><img src="assets/connect-claude.png" height="48" alt="Connect to Claude" /></a>
   &nbsp;
   <a href="#chatgpt"><img src="assets/connect-chatgpt.png" height="48" alt="Connect to ChatGPT" /></a>
 </p>
@@ -32,7 +32,9 @@ No account, no API key, no sign-in.
 
 ### Claude
 
-In [claude.ai](https://claude.ai) or the Claude desktop app: **Settings → Connectors → Add custom connector**, enter a name such as `GUTHMANN` and paste the address above. Then turn the connector on in a chat via the tools menu.
+GUTHMANN is listed in the [Claude connector directory](https://claude.ai/directory/guthmann-berlin-real-estate): open the listing and add the connector from there. Then turn it on in a chat via the tools menu.
+
+Alternatively, add it by hand in [claude.ai](https://claude.ai) or the Claude desktop app: **Settings → Connectors → Add custom connector**, enter a name such as `GUTHMANN` and paste the address above.
 
 ### ChatGPT
 
