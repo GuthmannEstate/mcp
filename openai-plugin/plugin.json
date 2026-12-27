@@ -23,7 +23,7 @@
       "interface": {
         "displayName": "GUTHMANN Berlin Real Estate",
         "shortDescription": "Berlin real estate market data",
-        "longDescription": "Berlin real estate data for ChatGPT, free and without an account. The plugin gives access to the public Market Intelligence of GUTHMANN, a Berlin real estate broker: transaction and offer prices for flats and apartment buildings down to neighborhood level, Germany-wide price indices, socio-demographics (population, age, origin, migration, census data on buildings, households, dwellings and rents), macro indicators (ECB rates, Bund yields, mortgage rates, inflation, GDP, labour market), Berlin's area hierarchy (12 boroughs, 97 districts, 542 neighborhoods, social conservation areas) and GUTHMANN's current listings with exposé links. A search over guthmann.estate adds market reports, neighborhood portraits and guides.\n\nWho it is for: buyers, sellers, investors, journalists and researchers who want figures on the Berlin housing market.\n\nLimitations: all tools are read-only. Small-area data covers Berlin only; for the rest of Germany there are national price indices. The plugin does not value individual properties or addresses, does not book viewings and does not contact anyone. Responses are JSON with German field names; the field_metadata tool explains every field with label, unit and source in German and English. Data is refreshed nightly, and every response names its data date.",
+        "longDescription": "Berlin real estate data for ChatGPT, without an account. The plugin gives access to the public Market Intelligence of GUTHMANN, a Berlin real estate broker: transaction and offer prices for flats and apartment buildings down to neighborhood level, Germany-wide price indices, socio-demographics (population, age, origin, migration, census data on buildings, households, dwellings and rents), macro indicators (ECB rates, Bund yields, mortgage rates, inflation, GDP, labour market), Berlin's area hierarchy (12 boroughs, 97 districts, 542 neighborhoods, social conservation areas) and GUTHMANN's current listings with exposé links. A search over guthmann.estate adds market reports, neighborhood portraits and guides.\n\nWho it is for: buyers, sellers, investors, journalists and researchers who want figures on the Berlin housing market.\n\nLimitations: all tools are read-only. Small-area data covers Berlin only; for the rest of Germany there are national price indices. The plugin does not value individual properties or addresses, does not book viewings and does not contact anyone. Responses are JSON with German field names; the field_metadata tool explains every field with label, unit and source in German and English. Data is refreshed nightly, and every response names its data date.",
         "developerName": "Guthmann Estate GmbH",
         "category": "Research",
         "capabilities": [
@@ -75,10 +75,10 @@
               "expected_behavior": "Calls search and answers from GUTHMANN articles, citing the guthmann.estate pages it used; may add the list of social conservation areas."
             },
             {
-              "description": "Neighborhood lookup followed by a population time series.",
-              "prompt": "Find the neighborhood around Kollwitzplatz and show its population trend.",
+              "description": "Neighborhood lookup followed by its current population.",
+              "prompt": "Find the neighborhood around Kollwitzplatz and show how many people live there.",
               "tools_triggered": "berlin_neighborhood_search, socio_berlin_population",
-              "expected_behavior": "Finds the neighborhood Kollwitzplatz via berlin_neighborhood_search, then shows its population per half-year from socio_berlin_population."
+              "expected_behavior": "Finds the neighborhood Kollwitzplatz via berlin_neighborhood_search, then shows its current population from socio_berlin_population and names the data date."
             }
           ],
           "negative": [

@@ -3,7 +3,14 @@
   "mcpServers": {
     "guthmann": {
       "type": "streamable-http",
-      "url": "https://mcp.guthmann.estate/mcp"
+      "url": "https://mcp.guthmann.estate/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
     }
   }
 }
