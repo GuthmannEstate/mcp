@@ -22,7 +22,7 @@ Fragen Sie Claude oder ChatGPT, wie viel ein Quadratmeter Wohnfläche in Ihrem K
 - Welche Ortsteile gehören zum Bezirk Pankow?
 - Zeig mir Eigentumswohnungen in Prenzlauer Berg für unter 500.000 Euro.
 - Was sollte ich beim Wohnungskauf in einem Milieuschutzgebiet beachten? Zeig mir die Beiträge von GUTHMANN® dazu.
-- Wie hat sich die Einwohnerzahl rund um den Kollwitzplatz entwickelt?
+- Wie viele Menschen leben rund um den Kollwitzplatz?
 - Wie haben sich die Bauzinsen in Deutschland und die Leitzinsen der EZB seit 2024 entwickelt?
 
 ## So verbinden Sie Ihren KI-Assistenten

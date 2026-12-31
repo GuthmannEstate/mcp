@@ -22,7 +22,7 @@ The public MCP server from [GUTHMANN®](https://guthmann.estate/en/), a Berlin r
 - Which districts make up the Berlin borough of Pankow?
 - Show me apartments for sale in Prenzlauer Berg for less than €500,000.
 - What does Milieuschutz mean for buyers? Show me what GUTHMANN® has written about it.
-- How has the population around Kollwitzplatz changed over time?
+- How many people live around Kollwitzplatz?
 - How have German mortgage rates and ECB policy rates changed since 2024?
 
 ## Connect your AI assistant
